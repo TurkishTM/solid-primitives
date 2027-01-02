@@ -29,11 +29,13 @@ describe("cookieStorage on the server", () => {
     expect(cookieStorage.getItem("b", opts)).toBe("2");
   });
 
-  it("reads a request cookie whose value is empty", () => {
+  it("reads a request or response cookie whose value is empty", () => {
     const opts = options();
     opts.getRequestHeaders().set("Cookie", "a=1; empty=");
     expect(cookieStorage.getItem("empty", opts)).toBe("");
     expect(cookieStorage.getItem("a", opts)).toBe("1");
+    cookieStorage.setItem("empty-res", "", opts);
+    expect(cookieStorage.getItem("empty-res", opts)).toBe("");
   });
 
   it("reads the value just written over a request cookie", () => {
